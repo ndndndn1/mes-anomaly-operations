@@ -1,0 +1,10 @@
+[
+  {"event_id":"E-001","machine":"ETCH-01","kind":"vibration","severity":2,"minute":0,"note":"synthetic baseline deviation"},
+  {"event_id":"E-002","machine":"ETCH-01","kind":"vibration","severity":3,"minute":20,"note":"synthetic recurring signal"},
+  {"event_id":"E-003","machine":"ETCH-02","kind":"vibration","severity":4,"minute":25,"note":"different machine; should not influence ETCH-01"},
+  {"event_id":"E-004","machine":"ETCH-01","kind":"temperature","severity":2,"minute":35,"note":"synthetic auxiliary signal"},
+  {"event_id":"E-005","machine":"ETCH-01","kind":"vibration","severity":3,"minute":50,"note":"synthetic recurring signal"},
+  {"event_id":"E-006","machine":"ETCH-01","kind":"vibration","severity":1,"minute":80,"note":"older than target window"},
+  {"event_id":"E-007","machine":"ETCH-02","kind":"pressure","severity":1,"minute":100,"note":"synthetic low-priority signal"},
+  {"event_id":"E-008","machine":"ETCH-01","kind":"vibration","severity":3,"minute":105,"note":"synthetic target event"}
+]
