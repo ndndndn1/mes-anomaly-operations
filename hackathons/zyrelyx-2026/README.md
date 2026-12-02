@@ -35,10 +35,11 @@ action, rationale, approval flag, executed=false, and a data limitation.
 
 1. Add an inspectable web UI and local model adapter that remains free to run.
 2. Exercise failure cases and publish a short technical walkthrough.
-3. After checking event license and disclosure rules, publish only this
-   synthetic-data code to the confirmed GitHub account.
-4. Register and submit through Devpost; retain separate confirmation evidence.
+3. Register through Devpost with the confirmed account and review the rules.
+4. Publish the completed sprint build and submit its direct folder link,
+   deployment, and demo; retain separate registration and final-submit evidence.
 
 When hosted under `ndndndn1/mes-anomaly-operations`, this folder follows that
 repository's MIT license. The parent repository predates the hackathon and is
 not part of this sprint submission; only this folder is proposed as new work.
+This prototype is on the public `hackathon/zyrelyx-2026-fabtrace` branch.
