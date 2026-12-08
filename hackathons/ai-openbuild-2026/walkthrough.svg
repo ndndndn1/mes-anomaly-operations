@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 500" role="img" aria-labelledby="title desc">
+  <title id="title">Fab Signal Triage visual walkthrough</title>
+  <desc id="desc">Enter a synthetic chamber-pressure incident note. The browser model returns process review, showing recipe, thickness, drifted, and change as influential words. An engineer verifies the result.</desc>
+  <rect width="1080" height="500" rx="20" fill="#0c1520"/>
+  <text x="40" y="58" fill="#76d7c4" font-family="Arial,sans-serif" font-size="21" font-weight="bold">FAB SIGNAL TRIAGE · VISUAL WALKTHROUGH</text>
+  <rect x="40" y="95" width="300" height="325" rx="16" fill="#152434" stroke="#304b5b"/>
+  <text x="64" y="139" fill="#e6f1fa" font-family="Arial,sans-serif" font-size="24" font-weight="bold">1 · Enter note</text>
+  <text x="64" y="178" fill="#b9cbd8" font-family="Arial,sans-serif" font-size="16">Synthetic example:</text>
+  <text x="64" y="215" fill="#e6f1fa" font-family="Arial,sans-serif" font-size="16">Chamber pressure drifted</text>
+  <text x="64" y="241" fill="#e6f1fa" font-family="Arial,sans-serif" font-size="16">after the recipe change</text>
+  <text x="64" y="267" fill="#e6f1fa" font-family="Arial,sans-serif" font-size="16">and wafer thickness shifted.</text>
+  <rect x="64" y="321" width="150" height="46" rx="8" fill="#73dfc3"/>
+  <text x="84" y="351" fill="#082018" font-family="Arial,sans-serif" font-size="17" font-weight="bold">Analyze note</text>
+  <path d="M355 259h38m-14-14 14 14-14 14" fill="none" stroke="#73dfc3" stroke-width="4"/>
+  <rect x="410" y="95" width="300" height="325" rx="16" fill="#152434" stroke="#304b5b"/>
+  <text x="434" y="139" fill="#e6f1fa" font-family="Arial,sans-serif" font-size="24" font-weight="bold">2 · Review AI result</text>
+  <rect x="434" y="174" width="180" height="33" rx="16" fill="#224b47"/>
+  <text x="448" y="196" fill="#b5f1e0" font-family="Arial,sans-serif" font-size="15" font-weight="bold">PROCESS REVIEW</text>
+  <text x="434" y="248" fill="#e6f1fa" font-family="Arial,sans-serif" font-size="16">Influential learned words:</text>
+  <text x="434" y="277" fill="#76d7c4" font-family="Arial,sans-serif" font-size="16">recipe · thickness · drifted</text>
+  <text x="434" y="303" fill="#76d7c4" font-family="Arial,sans-serif" font-size="16">change</text>
+  <text x="434" y="364" fill="#b9cbd8" font-family="Arial,sans-serif" font-size="14">Scores are not calibrated probabilities.</text>
+  <path d="M725 259h38m-14-14 14 14-14 14" fill="none" stroke="#73dfc3" stroke-width="4"/>
+  <rect x="780" y="95" width="260" height="325" rx="16" fill="#152434" stroke="#304b5b"/>
+  <text x="804" y="139" fill="#e6f1fa" font-family="Arial,sans-serif" font-size="24" font-weight="bold">3 · Verify</text>
+  <text x="804" y="195" fill="#e6f1fa" font-family="Arial,sans-serif" font-size="16">Engineer checks actual</text>
+  <text x="804" y="221" fill="#e6f1fa" font-family="Arial,sans-serif" font-size="16">sensor and process logs.</text>
+  <text x="804" y="270" fill="#b9cbd8" font-family="Arial,sans-serif" font-size="16">No automatic diagnosis,</text>
+  <text x="804" y="296" fill="#b9cbd8" font-family="Arial,sans-serif" font-size="16">equipment command, or</text>
+  <text x="804" y="322" fill="#b9cbd8" font-family="Arial,sans-serif" font-size="16">safety decision.</text>
+  <text x="40" y="466" fill="#b9cbd8" font-family="Arial,sans-serif" font-size="14">Illustrative diagram of a verified model output; not a screenshot or production result. All incident content is synthetic.</text>
+</svg>
