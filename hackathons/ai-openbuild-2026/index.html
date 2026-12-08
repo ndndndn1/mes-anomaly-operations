@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fab Signal Triage · synthetic demo</title>
+  <style>
+    :root { color-scheme: dark; font: 16px/1.5 system-ui, sans-serif; background: #0c1520; color: #e6f1fa; }
+    body { max-width: 980px; margin: 0 auto; padding: 34px 20px 64px; }
+    h1 { font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.1; margin: 8px 0 12px; }
+    h2 { font-size: 1.15rem; margin-top: 0; }
+    .eyebrow { color: #76d7c4; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .78rem; }
+    .lead { color: #b9cbd8; max-width: 68ch; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-top: 25px; }
+    .card { background: #152434; border: 1px solid #304b5b; border-radius: 16px; padding: 22px; }
+    label { display: block; margin-bottom: 8px; font-weight: 650; }
+    textarea { box-sizing: border-box; width: 100%; min-height: 150px; resize: vertical; border: 1px solid #547080; background: #0b1722; color: #e6f1fa; border-radius: 9px; padding: 12px; font: inherit; }
+    button { cursor: pointer; background: #73dfc3; color: #082018; font: 700 1rem system-ui; border: 0; border-radius: 9px; padding: 11px 16px; margin: 12px 8px 0 0; }
+    button.secondary { background: #304657; color: #e6f1fa; }
+    button:focus-visible, textarea:focus-visible { outline: 3px solid #f9bc6e; outline-offset: 2px; }
+    .result { min-height: 215px; }
+    .badge { display: inline-block; background: #224b47; color: #b5f1e0; border-radius: 20px; padding: 4px 11px; font-size: .84rem; }
+    .muted { color: #b9cbd8; }
+    .score { margin: 14px 0; }
+    .score span { display: inline-block; width: 125px; }
+    .bar { display: inline-block; height: 10px; max-width: calc(100% - 180px); background: #73dfc3; border-radius: 6px; }
+    code { background: #283c4b; padding: 2px 5px; border-radius: 4px; }
+    li { margin-bottom: 6px; }
+    @media(max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="eyebrow">AI OpenBuild 2026 · working prototype</div>
+  <h1>Fab Signal Triage</h1>
+  <p class="lead">Classify a short, synthetic manufacturing incident note into a likely review lane. A small multinomial Naive Bayes model trains in your browser; no API key, account, or factory data is used.</p>
+  <div class="grid">
+    <section class="card">
+      <h2>1. Describe a signal</h2>
+      <label for="note">Incident note (English)</label>
+      <textarea id="note">Chamber pressure drifted after the recipe change and wafer thickness shifted across the lot.</textarea>
+      <div>
+        <button id="analyze">Analyze note</button>
+        <button class="secondary" data-example="sensor">Sensor example</button>
+        <button class="secondary" data-example="equipment">Equipment example</button>
+      </div>
+      <p class="muted">This is routing assistance, not root cause analysis or a safety instruction. A human engineer must verify any action.</p>
+    </section>
+    <section class="card result" aria-live="polite" id="result">
+      <h2>2. Review the result</h2>
+      <p class="muted">Choose an example or enter a note, then select Analyze note.</p>
+    </section>
+  </div>
+  <section class="card" style="margin-top:18px">
+    <h2>What the model does</h2>
+    <ol>
+      <li>Tokenizes the note and compares its words with 18 clearly synthetic training notes.</li>
+      <li>Scores <strong>measurement</strong>, <strong>process</strong>, and <strong>equipment</strong> review lanes using Laplace-smoothed multinomial Naive Bayes.</li>
+      <li>Shows relative scores and influential words. If no learned words appear, it abstains.</li>
+    </ol>
+    <p class="muted">Relative scores are model outputs, not calibrated probabilities. The tiny training set cannot establish production accuracy.</p>
+    <p><a style="color:#9ce8d8" href="README.md">Methods, tests, limitations, and credits</a></p>
+  </section>
+  <script src="model.js"></script>
+  <script>
+    const model = FabTriage.train(FabTriage.TRAINING);
+    const examples = {
+      sensor: 'Optical sensor reading flatlined while the reference gauge remained steady; inspect the measurement channel.',
+      equipment: 'The transfer robot arm stalled with a motor vibration alarm during wafer handoff.'
+    };
+    document.querySelectorAll('[data-example]').forEach(button => button.addEventListener('click', () => {
+      document.getElementById('note').value = examples[button.dataset.example];
+      render();
+    }));
+    document.getElementById('analyze').addEventListener('click', render);
+    function render() {
+      const result = FabTriage.predict(model, document.getElementById('note').value);
+      const box = document.getElementById('result');
+      box.replaceChildren();
+      const heading = document.createElement('h2');
+      heading.textContent = '2. Review the result'; box.append(heading);
+      if (result.abstain) {
+        const p = document.createElement('p'); p.textContent = 'Insufficient learned vocabulary. Ask an engineer to review this note manually.'; box.append(p); return;
+      }
+      const badge = document.createElement('span'); badge.className = 'badge'; badge.textContent = result.label.toUpperCase() + ' REVIEW'; box.append(badge);
+      const expl = document.createElement('p'); expl.textContent = 'Influential words for this lane: ' + (result.evidence.join(', ') || 'none'); box.append(expl);
+      for (const [label, score] of Object.entries(result.scores)) {
+        const line = document.createElement('div'); line.className = 'score';
+        const name = document.createElement('span'); name.textContent = label;
+        const bar = document.createElement('div'); bar.className = 'bar'; bar.style.width = (Math.max(2, score * 180)) + 'px';
+        const value = document.createTextNode(' ' + Math.round(score * 100) + '%');
+        line.append(name, bar, value); box.append(line);
+      }
+      const caveat = document.createElement('p'); caveat.className = 'muted'; caveat.textContent = 'Relative model scores only; verify with the process owner.'; box.append(caveat);
+    }
+    render();
+  </script>
+</body>
+</html>
